@@ -52,8 +52,8 @@ jobs:
             mkdir -p /home/ubuntu/app
             cd /home/ubuntu/app
             docker login -u ${{ secrets.DOCKER_USERNAME }} -p ${{ secrets.DOCKER_PASSWORD }}
-            docker pull ${{ secrets.DOCKER_USERNAME }}/frontend:latest
-            docker pull ${{ secrets.DOCKER_USERNAME }}/backend:latest
+            docker pull ${{ secrets.DOCKER_USERNAME }}/frontend1:latest
+            docker pull ${{ secrets.DOCKER_USERNAME }}/backend1:latest
             docker compose down
             docker compose up -d
             docker image prune -f
