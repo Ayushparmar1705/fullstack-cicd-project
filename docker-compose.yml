@@ -10,12 +10,16 @@ services:
       - backend
 
   frontend:
+    image: ${DOCKER_USERNAME:?Set DOCKER_USERNAME in your environment}/frontend:latest
+    container_name: frontend
     build:
       context: ./frontend
     depends_on:
       - backend
 
   backend:
+    image: ${DOCKER_USERNAME:?Set DOCKER_USERNAME in your environment}/backend:latest
+    container_name: backend
     build:
       context: ./backend
     environment:
