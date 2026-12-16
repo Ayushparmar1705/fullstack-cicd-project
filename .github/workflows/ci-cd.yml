@@ -51,12 +51,12 @@ jobs:
           username: ${{ secrets.AWS_USERNAME }}
           key: ${{ secrets.AWS_PRIVATE_KEY }}
           envs: DOCKER_USERNAME
+          script_stop: true
           script: |
             mkdir -p /home/ubuntu/app
             cd /home/ubuntu/app
             docker login -u ${{ secrets.DOCKER_USERNAME }} -p ${{ secrets.DOCKER_PASSWORD }}
             docker pull ${{ secrets.DOCKER_USERNAME }}/frontend:latest
             docker pull ${{ secrets.DOCKER_USERNAME }}/backend:latest
-            docker compose down
             docker compose up -d
             docker image prune -f
