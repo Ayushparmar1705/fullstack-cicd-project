@@ -51,7 +51,6 @@ jobs:
           username: ${{ secrets.AWS_USERNAME }}
           key: ${{ secrets.AWS_PRIVATE_KEY }}
           envs: DOCKER_USERNAME
-          script_stop: true
           script: |
             mkdir -p /home/ubuntu/app
             cd /home/ubuntu/app
